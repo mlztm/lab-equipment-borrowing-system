@@ -1,0 +1,127 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f4f6fa;
+    color: #1f2a37;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid #e3e8ef;
+    padding: 14px 28px 0;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 10px;
+    background: #1d4ed8; color: #fff; font-weight: 700; font-size: 12px;
+}
+
+.brand h1 { margin: 0; font-size: 17px; }
+.sub { margin: 3px 0 0; color: #6b7280; font-size: 12px; }
+
+.menu { display: flex; gap: 2px; margin-top: 12px; }
+
+.menu a {
+    padding: 9px 16px;
+    border-radius: 8px 8px 0 0;
+    color: #475467;
+    font-size: 13px;
+}
+
+.menu a.active { background: #eef2ff; color: #1d4ed8; font-weight: 600; }
+
+.who {
+    margin-left: auto; display: flex; align-items: center; gap: 10px;
+    color: #667085; font-size: 12px;
+}
+
+.container { max-width: 1180px; margin: 0 auto; padding: 20px 28px 40px; }
+
+.card {
+    background: #fff;
+    border: 1px solid #e3e8ef;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+.card h2 { margin: 0 0 14px; font-size: 15px; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+    text-align: left; font-weight: 600; color: #475467; font-size: 12px;
+    padding: 10px 10px; background: #f9fafb; border-bottom: 1px solid #e3e8ef;
+    white-space: nowrap;
+}
+
+td { padding: 11px 10px; border-bottom: 1px solid #eef1f6; font-size: 13px; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+.tag {
+    display: inline-block; padding: 2px 9px; border-radius: 20px;
+    font-size: 12px; line-height: 18px; white-space: nowrap;
+}
+.tag.ok { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+.tag.warn { background: #fffaeb; color: #b54708; border: 1px solid #fedf89; }
+.tag.off { background: #f2f4f7; color: #475467; border: 1px solid #e4e7ec; }
+.tag.info { background: #eff8ff; color: #175cd3; border: 1px solid #b2ddff; }
+.tag.borrowed { background: #eef2ff; color: #3538cd; border: 1px solid #c7d7fe; }
+
+.flash {
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 14px;
+    border: 1px solid #bbf7d0; background: #f0fdf4; color: #15803d;
+}
+
+.alert {
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 14px;
+    border: 1px solid #fecdca; background: #fef3f2; color: #b42318;
+}
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+
+input[type=text], input[type=password], input[type=number], input[type=date], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #d0d7e2;
+    border-radius: 7px; font-family: inherit; font-size: 13px; background: #fff;
+}
+
+.toolbar input[type=text] { width: 240px; }
+.toolbar input, .toolbar select { width: auto; }
+
+textarea { min-height: 58px; resize: vertical; }
+
+button, .btn {
+    padding: 8px 16px; border-radius: 7px; border: 1px solid #1d4ed8;
+    background: #1d4ed8; color: #fff; font-family: inherit; font-size: 13px;
+    cursor: pointer; display: inline-block;
+}
+button.ghost, .btn.ghost { background: #fff; color: #344054; border-color: #d0d7e2; }
+button.danger { background: #b42318; border-color: #b42318; }
+button.mini { padding: 4px 10px; font-size: 12px; }
+
+.hint { color: #6b7280; font-size: 12px; margin: 6px 0 0; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.field label { display: block; font-size: 12px; color: #475467; margin-bottom: 5px; }
+
+.login-wrap { display: flex; justify-content: center; padding-top: 60px; }
+.login-card { width: 400px; }
+.login-card .field { margin-bottom: 14px; }
+.login-card button { width: 100%; padding: 10px; }
+
+.rules { font-size: 12px; color: #667085; line-height: 1.9; margin: 0; padding-left: 18px; }
+
+.log-item { font-size: 12px; color: #475467; padding: 6px 0; border-bottom: 1px dashed #eef1f6; }
+.log-item:last-child { border-bottom: none; }
+.log-item b { color: #1f2a37; }
