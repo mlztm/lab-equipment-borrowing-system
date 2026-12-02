@@ -1,0 +1,27 @@
+# ============================================================
+# 实验室设备借用系统 —— 数据库配置模板（提交进仓库的就是这一份）
+# 用法：复制为 conf/lab.properties 后填写真实口令；真实文件已被 .gitignore 排除。
+# 解析优先级（高 → 低）：
+#   1. -Dlab.db.config=<文件路径> 或环境变量 LAB_DB_CONFIG
+#   2. 本文件 conf/lab.properties（相对路径以 Tomcat 进程工作目录为基准）
+#   3. JVM 参数 -Dlab.db.url / lab.db.user / lab.db.password / lab.db.driver
+#   4. 环境变量 LAB_DB_URL / LAB_DB_USER / LAB_DB_PASSWORD / LAB_DB_DRIVER
+#   5. 内置缺省：H2 文件库 ./data/lab-equipment-db
+# ============================================================
+
+# --- 方式 A：MySQL 8（生产 / 答辩演示 / Docker） ---
+# 注意 1：MySQL 模式下 lab.db.password 必须填写，空口令会让应用以 503 降级启动，
+#         /health 的 reason 会直接写“MySQL 模式下 lab.db.password 未配置”。
+# 注意 2：本模板地址写的是 127.0.0.1:3306（宿主机直连 MySQL）。
+#         Docker 里应用与 mysql 是两个容器，地址要改成服务名：
+#         jdbc:mysql://mysql:3306/lab_equipment?...
+lab.db.driver=com.mysql.cj.jdbc.Driver
+lab.db.url=jdbc:mysql://127.0.0.1:3306/lab_equipment?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+lab.db.user=lab_user
+lab.db.password=CHANGE_ME
+
+# --- 方式 B：H2 文件库（本地演示，零外部依赖） ---
+#lab.db.driver=org.h2.Driver
+#lab.db.url=jdbc:h2:file:./data/lab-equipment-db;MODE=MySQL;DATABASE_TO_UPPER=false
+#lab.db.user=sa
+#lab.db.password=

@@ -1,0 +1,15 @@
+target/
+*.war
+*.class
+.idea/
+*.iml
+.env
+logs/
+
+# 本地真实配置（只提交 conf/lab.properties.example）
+conf/lab.properties
+
+# 本地 H2 数据文件
+data/
+*.mv.db
+*.trace.db
