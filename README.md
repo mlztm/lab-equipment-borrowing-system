@@ -48,3 +48,20 @@ lab7-deploy/
 ## 请求路径
 
 `浏览器 → EncodingFilter(/*) → BaseServlet(登录校验、异常分流) → 具体 Servlet → Service(业务规则+事务) → DAO(JdbcTemplate) → MySQL → JSP(JSTL/EL)`
+
+## 配对部署验证
+
+本项目已由搭档 **尚鼎力** 在其独立环境中完成部署，并跑通核心业务流程。
+
+| 项目 | 内容 |
+|---|---|
+| 搭档 | 尚鼎力（GitHub：`Kokoro9994ever`） |
+| 搭档项目 | 游戏角色数值与成长配置管理系统 |
+| 部署环境 | Windows 11、JDK 1.8.0_504、Maven 3.10.0、Tomcat 9.0.123 |
+| 部署方式 | 独立 `CATALINA_BASE`、独立数据目录与端口，未与搭档自身项目混跑 |
+| 访问地址 | `http://127.0.0.1:18090/lab-equipment-borrowing-system/login.action` |
+| 验证结论 | 构建成功、`verify.ps1` 通过；学生申请 → 管理员审批 → 借出 → 学生归还全流程通过，示波器库存 8→7→8 |
+| 部署记录 | 搭档仓库 `docs/PAIRING.md`“2026-12-02：在本机独立部署搭档项目”一节 |
+| 文档评分 | 搭档对本文档可复现性评分 3/5，主要意见是缺少独立 Tomcat 实例的完整启动步骤，已在 [DEPLOY.md](DEPLOY.md) 补齐 |
+
+反向验证：本人已在本地独立部署搭档的 `game-growth-system` 项目，记录见实验六报告。
