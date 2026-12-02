@@ -1,0 +1,53 @@
+# 实验五 部署工件：docker-compose.yml
+# 一条命令拉起 MySQL 8 + Tomcat 9 应用。
+# 用法：
+#   1) cp .env.example .env 并修改口令
+#   2) docker compose up -d --build
+#   3) 访问 http://localhost:8080/
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: lab7-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: lab7_equipment
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      # 两个脚本按文件名顺序执行：先建表，再灌测试数据
+      - lab7_mysql_data:/var/lib/mysql
+      - ./db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/02-data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lab7-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      # 服务名 mysql 在 compose 网络内可直接解析，端口是容器内的 3306
+      LAB_DB_URL: "jdbc:mysql://mysql:3306/lab7_equipment?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+      LAB_DB_USER: root
+      LAB_DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      LAB_DB_DRIVER: com.mysql.cj.jdbc.Driver
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  lab7_mysql_data:
