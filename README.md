@@ -49,6 +49,50 @@ lab7-deploy/
 
 `浏览器 → EncodingFilter(/*) → BaseServlet(登录校验、异常分流) → 具体 Servlet → Service(业务规则+事务) → DAO(JdbcTemplate) → MySQL → JSP(JSTL/EL)`
 
+## 本地开发启动方式
+
+环境要求：**JDK 8、Maven 3.8+、Tomcat 9.x（不可 10+）、MySQL 8.0**。仓库为本机实测版本：JDK 1.8.0_341、Maven 3.9.6、Tomcat 9.0.118、MySQL 8.4.9。
+
+1. 初始化数据库（建库 `lab7_equipment` + 建表 + 初始数据）：
+
+```bash
+mysql -uroot -p --default-character-set=utf8mb4 < db/01-schema.sql
+mysql -uroot -p --default-character-set=utf8mb4 < db/02-data.sql
+```
+
+2. 配置数据库连接。复制模板并填入真实口令（`conf/lab.properties` 已被 `.gitignore` 排除）：
+
+```bash
+cp conf/lab.properties.example conf/lab.properties
+```
+
+3. 构建：
+
+```bash
+mvn clean package
+```
+
+4. 部署到 Tomcat 9（把 WAR 放入 `webapps`），并让应用读到配置。推荐用绝对路径指定，避免相对路径按 Tomcat 工作目录解析而读不到：
+
+```bash
+# bin/setenv.bat（Windows）
+set "CATALINA_OPTS=%CATALINA_OPTS% -Dlab.db.config=D:\path\to\lab7-deploy\conf\lab.properties"
+```
+
+5. 启动并访问：
+
+```bash
+%CATALINA_HOME%\bin\startup.bat
+```
+
+```text
+http://127.0.0.1:8080/lab7-deploy/login
+```
+
+6. 验证：访问 `http://127.0.0.1:8080/lab7-deploy/health`，应返回 `status=UP`、`database=UP`，且 `configSource` 指向你第 2 步写的配置文件。默认账号 `admin/admin123`、`teacher/123456`、`student/123456`。
+
+完整部署与故障排查（含 Docker Compose 方式）见 [DEPLOY.md](DEPLOY.md)。
+
 ## 配对部署验证
 
 本项目已由搭档 **尚鼎力** 在其独立环境中完成部署，并跑通核心业务流程。
