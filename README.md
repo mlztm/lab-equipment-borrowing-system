@@ -1,0 +1,50 @@
+# 校园实验室设备借用系统（JavaEE8 课程项目）
+
+个人项目选题：**校园实验室设备借用**（设备台账 / 借用申请 / 审批借出 / 归还入库 / 操作留痕）。
+
+- 技术栈：**JavaEE8（`javax.*`）+ Servlet 4.0 + JSP 2.3 / JSTL 1.2 + Tomcat 9 + JDK 8 + Maven + MySQL 8**
+- 未使用 JakartaEE9，未使用 Tomcat 10+，仓库内无 `jakarta.*` 包名
+- 部署入口见 [DEPLOY.md](DEPLOY.md)
+
+## 本次（实验五）完成的内容
+
+1. **核心业务闭环**：登录 → 设备清单 → 提交借用申请 → 教师审批 → 确认借出 → 学生看到状态 → 归还入库。
+2. **真实业务规则**（不是纯 CRUD）：
+   - 借用开始日期不得早于今天；归还日期须晚于开始日期，单次最长 30 天；
+   - 维修中 / 已借完设备不可申请，申请数量不得超过可借数量；
+   - **审批通过时才扣减库存**，扣减后设备状态由数量派生（可借用 → 库存紧张 → 已借完），即"设备借出后状态变为不可预约"；
+   - 同一申请只能审批一次（SQL 带前置状态条件）；
+   - 归还后库存加回并重新派生状态；
+   - 学生只能看自己的申请，审批/借出/归还仅限教师与管理员。
+3. **并发与一致性**：`tb_equipment.version` 乐观锁；审批、归还都在同一 `Connection` 事务内完成"改状态 + 改库存 + 写日志"。
+4. **可部署性**：数据库参数全部外部化（`-Dlab.db.*` / `LAB_DB_*`），代码中无口令字面量；提供 `/health` 健康检查。
+
+## 目录结构
+
+```
+lab7-deploy/
+├── pom.xml
+├── Dockerfile                  # 多阶段构建，运行阶段基于 tomcat:9.0-jdk8-temurin
+├── docker-compose.yml          # MySQL 8 + 应用一键启动
+├── .env.example
+├── DEPLOY.md                   # 从零部署手册
+├── db/
+│   ├── 01-schema.sql           # 建库建表
+│   └── 02-data.sql             # 测试数据（口令为 SHA-256 摘要）
+└── src/main/
+    ├── java/com/example/lab5/
+    │   ├── model/              # Equipment / BorrowRequest / User / 三个枚举
+    │   ├── dao/                # JdbcTemplate / DBUtil / 各实体 DAO
+    │   ├── service/            # BorrowService（业务规则+事务）、AuthService、PasswordDigest
+    │   ├── filter/             # EncodingFilter
+    │   └── web/                # BaseServlet、Login/Logout、Equipment、BorrowApply、BorrowList、Approval、Health
+    └── webapp/
+        ├── css/style.css
+        └── WEB-INF/
+            ├── web.xml
+            └── views/          # login / equipment-list / borrow-list / error
+```
+
+## 请求路径
+
+`浏览器 → EncodingFilter(/*) → BaseServlet(登录校验、异常分流) → 具体 Servlet → Service(业务规则+事务) → DAO(JdbcTemplate) → MySQL → JSP(JSTL/EL)`
